@@ -1,0 +1,385 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #222;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background-color: #111827;
+    color: #fff;
+    padding: 18px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #3b82f6;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.search-box input {
+    padding: 10px 16px;
+    width: 280px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.btn-login {
+    padding: 10px 20px;
+    background-color: #3b82f6;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #2563eb;
+}
+
+.user-greeting {
+    background: #1f2937;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #10b981;
+    font-weight: 600;
+}
+
+/* Filter tugmalari */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 25px auto;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid #d1d5db;
+    background-color: #fff;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #3b82f6;
+    color: #fff;
+    border-color: #3b82f6;
+}
+
+/* Katalog Grid */
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.car-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+}
+
+.car-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    color: #9ca3af;
+    transition: 0.2s;
+}
+
+.fav-btn.liked {
+    color: #ef4444;
+}
+
+.car-info {
+    padding: 18px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.car-category {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #6b7280;
+    font-weight: 700;
+}
+
+.car-title {
+    font-size: 20px;
+    margin: 5px 0;
+}
+
+.car-details {
+    font-size: 14px;
+    color: #4b5563;
+    margin-bottom: 15px;
+}
+
+.car-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 12px;
+}
+
+.car-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #10b981;
+}
+
+.btn-details {
+    padding: 8px 14px;
+    background-color: #111827;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-details:hover {
+    background-color: #3b82f6;
+}
+
+.no-result {
+    text-align: center;
+    font-size: 18px;
+    color: #6b7280;
+    margin: 40px 0;
+}
+
+/* Modal umumiy va Login oynasi */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    max-width: 500px;
+    width: 100%;
+    border-radius: 12px;
+    padding: 25px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.login-box {
+    max-width: 400px;
+}
+
+.login-desc {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #4b5563;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.modal-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #10b981;
+    margin: 8px 0;
+}
+
+.modal-specs {
+    list-style: none;
+    margin: 15px 0;
+    padding: 12px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.modal-specs li {
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.order-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.order-form input {
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.error-msg {
+    color: #ef4444;
+    font-size: 14px;
+}
+
+.btn-primary {
+    padding: 12px;
+    background-color: #3b82f6;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+}
+
+/* Murojaat uchun va Footer */
+.footer {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 35px 0 20px;
+    margin-top: 50px;
+}
+
+.contact-section {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #1f2937;
+}
+
+.contact-section h3 {
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.contact-section p {
+    color: #9ca3af;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.phone-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.phone-link {
+    display: inline-block;
+    background: #1f2937;
+    color: #60a5fa;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.phone-link:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 18px;
+    color: #9ca3af;
+    font-size: 14px;
+}
